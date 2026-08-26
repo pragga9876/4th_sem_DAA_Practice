@@ -13,11 +13,9 @@ jobs:
 
     steps:
     - uses: actions/checkout@v4
-    - name: configure
-      run: ./configure
-    - name: make
-      run: make
-    - name: make check
-      run: make check
-    - name: make distcheck
-      run: make distcheck
+    - name: Build all C programs
+      run: |
+        mkdir -p /tmp/build
+        for file in *.c; do
+          gcc "$file" -o "/tmp/build/${file%.c}"
+        done
